@@ -2,14 +2,13 @@
 # XPLAYBOX — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
 
 > **XPLAY ULTRA apps are officially available on Unlinked, code: `9B671025`.**
-![Downloads](https://img.shields.io/github/downloads/AdvaithAvinash/AniUltimatium/total?style=for-the-badge&logo=github&label=Downloads&color=blue)
 
 > **A free, open-source TV app with a fast IPTV player.** Add your own M3U playlist or Xtream login (from your phone, with a QR code), browse 50,000+ channels without the screen freezing,
 > use a TV guide, favorites and fast zapping, and also watch English sub & dub anime, movies and TV shows. Runs on **Samsung Tizen 3.0+ (2017 and newer)**, **Android TV**, **Fire TV** and in any browser.
 > It provides no channels: you bring your own playlist, or start with free public channel lists.
 
 > # Polite Request
-> Hello everyone! ❤️ I’ve been working consistently to improve AniUltimatium and bring you regular updates. It’s been a challenging journey, and honestly, I’m starting to feel exhausted and running low on funds to keep things going.
+> Hello everyone! ❤️ I’ve been working consistently to improve XPLAYBOX and bring you regular updates. It’s been a challenging journey, and honestly, I’m starting to feel exhausted and running low on funds to keep things going.
 I have just one small request: **if you’ve enjoyed using AniUltimatium, please consider giving the project a ⭐ on GitHub!** It may seem like a small gesture, but it means a lot to me. Your support motivates me to keep improving the app and helps more people discover it.
 Thank you to everyone who has used the app, shared feedback, reported bugs, or supported the project in any way. I genuinely appreciate every bit of support. ❤️
 **AniUltimatium will always remain FREE and OPENSOURCE.**These are the values I want this project to stand by, and I’m committed to preserving them.
@@ -42,7 +41,7 @@ This app combines all anime apis into one.
 ## How Aniultimatium compares
 *Checked October 2026 from public store pages and READMEs; things change, so check each project's own page. "Not found" means I could not find it, not that it is impossible.*
 
-| | **Aniultimatium** | **AniLiberty** | **AnikenTV** | **IPTV players** (AquaPlay IPTV, Smart IPTV, IPTV Smarters, TiviMate) | **Official apps** (Crunchyroll, Netflix, …) |
+| | **XPLAYBOX** | **AniLiberty** | **AnikenTV** | **IPTV players** (AquaPlay IPTV, Smart IPTV, IPTV Smarters, TiviMate) | **Official apps** (Crunchyroll, Netflix, …) |
 |---|---|---|---|---|---|
 | Samsung Tizen TV (including 2018, Tizen 4) | **Yes** (`.wgt`, tested down to a Chromium 56 engine) | Not found | No (Android TV only) | Some (e.g. Smart IPTV, AquaPlay) | Yes, store apps |
 | Android TV / Fire TV | **Yes** (`.apk`) | Android and Android TV apps | Android TV / Google TV | Mostly | Yes |
@@ -54,10 +53,10 @@ This app combines all anime apis into one.
 | Free and open source | **Yes** | Free; source on its project pages | Free; source not published in its repo | Mostly paid or ad-supported | Subscription |
 | Still being updated | **Yes** | **Appears to have stopped:** the newest version I found is 2.14.2 (26 Jan 2026, RuStore) | Yes at the time of checking | Varies | Yes |
 
-### Aniultimatium and AnikenTV, side by side
+### XPLAYBOX and AnikenTV, side by side
 AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own README) is a good-looking native anime client, and its screenshots show a Schedule, a Library with statuses and a notifications screen. Aniultimatium covers the same ground and adds the things below. *Source: AnikenTV's README and screenshots; I have not run it, so this compares features, not speed or stability.*
 
-| | **Aniultimatium** | **AnikenTV** |
+| | **XPLAYBOX** | **AnikenTV** |
 |---|---|---|
 | Where it runs | Samsung Tizen 3.0+ (`.wgt`), Android TV, Fire TV (`.apk`), browsers | Android TV / Google TV (Android 5.1+) |
 | What it plays | Anime, movies, TV shows **and** your own IPTV playlist (M3U / Xtream, 30,000+ channels) | Anime |
@@ -76,7 +75,7 @@ AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own RE
 
 **Where AnikenTV is ahead:** it is a native app (the system decodes video directly, which a WebView app like ours cannot match), it lists more scraper providers by name, it also syncs MyAnimeList, and it has a Discord community. Aniultimatium's Android app is a WebView, tested in a browser and against mock servers but not yet on a wide range of devices.
 
-**What Aniultimatium offers on top**
+**What XPLAYBOX offers on top**
 - **One app for three jobs:** anime, movies and TV, and your own IPTV playlist, instead of three apps. The same code runs on Samsung (including 2018 TVs), Android TV and Fire TV.
 - **Made for old TVs too:** Tizen 4 gets its own Classic look, Fast mode, Samsung AVPlay and a start-up safe mode; most anime apps skip these TVs.
 - **Sources that heal themselves:** SourceIQ learns which anime source really plays on your TV and routes around failing ones.
@@ -104,7 +103,7 @@ Aniultimatium's **Live TV** is built for people who already have an IPTV provide
 ### Choosing an IPTV player for a TV: what to check
 Apps such as AquaPlay IPTV, Smart IPTV, IPTV Smarters Player, TiviMate and Kodi's PVR clients all play your provider's playlist; they differ in cost, platforms, speed and features. Aniultimatium has not been compared feature-by-feature with them here, so check what matters to you against these facts about Aniultimatium:
 
-| You want | Aniultimatium |
+| You want | XPLAYBOX |
 |---|---|
 | Free, no subscription or account | Yes, free and open source |
 | Samsung Tizen TV support, including 2017 and 2018 models | Yes (Tizen 3.0+), installed as a `.wgt` by sideloading |
@@ -156,7 +155,7 @@ Game pads (PlayStation, Xbox and other standard controllers), keyboard, mouse an
 OmniRift runs on 2019 and newer Samsung TVs (Tizen 5+); TVs open it in its lighter TV mode.
 
 ## Install on Android TV and Fire TV
-Get `Aniultimatium.apk` from the [latest release](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest/download/Aniultimatium.apk) (this link always downloads the newest build). Pick whichever way is easiest:
+Get XPLAYBOX FROM THE LATEST RELEASE
 
 - **Downloader (Fire TV and Android TV):** install the **Downloader** app, open it and enter the code **`1881056`** or use the shortener URL http://aftv.news/1881056 . It downloads `Aniultimatium.apk`; press Install.
 - **Send Files to TV:** download `Aniultimatium.apk` on your phone or computer, send it to the TV with the **Send Files to TV** app (both on the same Wi-Fi), then open the file on the TV and install it. This is the normal way to sideload on Android TV.
