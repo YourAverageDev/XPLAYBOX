@@ -1,3 +1,12 @@
+# XPlayBox mode — Stable v1.34 (Aniultimatium v1.33 base)
+
+Files: **`Aniultimatium.wgt`** (Samsung Tizen), **`AniultimatiumLite.wgt`** (Samsung Lite) and **`Aniultimatium.apk`** (Android TV / Fire TV). File names, package ids and storage keys are unchanged. These apps now start in **XPlayBox mode**.
+
+## What is new in v1.34
+- **XPlayBox mode:** Settings → Customize → **XPlayBox mode**. On: the XPlayBox logo, name and colours everywhere, and a cleaner look (Cinematic look where the device can show it). Off: AniUltimatium exactly as before. The Samsung and Android apps default to **On**; a choice saved in Settings wins. The website stays **Off** by default. Details: docs/XPLAYBOX.md.
+- The "officially available on Unlinked" bar is hidden in XPlayBox mode.
+- **Not verified:** nothing was tried on a real TV; the Android build in this release comes from the CI runner and its XPlayBox icons have not been looked at on a device. The logo is the owner's; licence/permission for it is the owner's responsibility.
+
 # Aniultimatium — Stable v1.33
 
 Files: **`Aniultimatium.wgt`** (Samsung Tizen, install with Apps2Samsung), **`AniultimatiumLite.wgt`** (Samsung, the Lite edition) and **`Aniultimatium.apk`** (Android TV / Fire TV / Android 5+, install with Downloader or Send Files to TV).
