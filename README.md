@@ -1,7 +1,7 @@
 
-# Aniultimatium — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
+# XPLAYBOX — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
 
-> **AniUltimatium apps are officially available on Unlinked, code: `9B671025`.**
+> **XPLAY ULTRA apps are officially available on Unlinked, code: `9B671025`.**
 ![Downloads](https://img.shields.io/github/downloads/AdvaithAvinash/AniUltimatium/total?style=for-the-badge&logo=github&label=Downloads&color=blue)
 
 > **A free, open-source TV app with a fast IPTV player.** Add your own M3U playlist or Xtream login (from your phone, with a QR code), browse 50,000+ channels without the screen freezing,
@@ -19,16 +19,6 @@ Thank you for being part of this journey! 🙏
 **Aniultimatium is an app for Samsung TVs, Android TV and Amazon Fire TV sticks (Fire Stick, Fire TV Cube and Fire TV TVs).** Samsung gets the `.wgt` (Tizen 4.0+, 2018 and newer) and Android TV / Fire TV gets the `.apk` (Android 5.0 / Fire OS 5 and newer).
 
 This app combines all anime apis into one.
-
-[![Latest release](https://img.shields.io/github/v/release/AdvaithAvinash/AniUltimatium?label=release&color=ff3d7f)](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Samsung%20Tizen%204.0%2B-1428a0)](#install-on-a-samsung-tv)
-[![Android TV and Fire TV](https://img.shields.io/badge/Android%20TV%20%7C%20Fire%20TV-APK-3ddc84)](#install-on-android-tv-and-fire-tv)
-[![IPTV](https://img.shields.io/badge/IPTV-M3U%20%7C%20Xtream%20%7C%20EPG-ff3d7f)](#live-tv-iptv)
-[![Subtitles](https://img.shields.io/badge/English-sub%20%26%20dub-00b8d4)](#faq)
-[![AniList](https://img.shields.io/badge/AniList-sync-02a9ff)](#anilist)
-[![Last commit](https://img.shields.io/github/last-commit/AdvaithAvinash/AniUltimatium?color=555)](https://github.com/AdvaithAvinash/AniUltimatium/commits/main)
-
-Download the latest [`Aniultimatium.wgt`](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest/download/Aniultimatium.wgt) (Samsung) or [`Aniultimatium.apk`](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest/download/Aniultimatium.apk) (Android TV / Fire TV) · [all releases](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest) · [Live TV (IPTV)](#live-tv-iptv) · [Install on Samsung](#install-on-a-samsung-tv) · [Install on Android TV / Fire TV](#install-on-android-tv-and-fire-tv) · [FAQ](#faq) · [Developer docs](#developer-documentation) · [Website](https://aniultimatium.advaithavinash404.workers.dev/)
 
 ## Quick facts
 | | |
