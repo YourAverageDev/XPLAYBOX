@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/xpb-logo.png" width="180" alt="XPlayBox"></p>
+
 
 # XPLAYBOX — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
 

@@ -26,6 +26,7 @@
 <meta name="twitter:image" content="https://aniultimatium.advaithavinash404.workers.dev/og.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="icon.png">
+<script src="brand.js"></script>   <!-- name, logo and colours of AniUltimatium / XPlayBox mode (one place) -->
 <script src="novars.js"></script>   <!-- adds styles.css; on engines without CSS variables (Tizen 3) it writes the variables into it first -->
 <script>
 /* Old TV browsers (Tizen 4 = Chromium 56) lack flex gap / CSS grid / aspect-ratio: flag them so styles.css can use fallbacks.
@@ -58,7 +59,7 @@
 <div id="app">
   <div id="offBar">AniUltimatium apps are officially available on <b>Unlinked</b> &middot; code <b>9B671025</b></div>
   <header id="nav">
-    <div class="brand"><img src="logo.svg" alt="" class="logo"><span class="bt">Ani<b>Ultimatium</b></span></div>
+    <div class="brand"><img src="logo.svg" alt="" class="logo" data-brand="mark"><span class="bt" data-brand="html">Ani<b>Ultimatium</b></span></div>
     <nav id="tabs">
       <button class="tab focusable" data-tab="home"></button>
       <button class="tab focusable" data-tab="movies"></button>
@@ -405,7 +406,7 @@
   <div id="liveModal" class="hidden"><div id="liveModalBox"></div></div>
   <div id="notice" class="hidden">
     <div id="noticeBox">
-      <h2>Welcome to Aniultimatium</h2>
+      <h2>Welcome to <span data-brand="name">Aniultimatium</span></h2>
       <p class="nsub">Quick controls — everything below also works with the mouse / Magic Remote.</p>
       <div class="ngrid">
         <div><b>Remote</b><span>◄ ► ▲ ▼ move · <b>OK</b> select / play · <b>Return</b> back</span></div>

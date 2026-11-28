@@ -142,14 +142,15 @@
     var start = opts && opts.start || [0, 0]; setFocus(start[0], start[1]);
   }
   function btn(label, fn, cls) { var b = el('button', 'sbtn' + (cls ? ' ' + cls : ''), label); b.__go = fn; return b; }
-  function panel(cls) { var r = ensureRoot(); r.innerHTML = ''; var p = el('div', 'sp ' + (cls || '')); r.appendChild(p); return p; }
+  function panel(cls) { var r = ensureRoot(); r.innerHTML = ''; var p = el('div', 'sp ' + (cls || '')); if (window.EA_BRAND && EA_BRAND.on) r.appendChild(el('div', 'sp-brand', '<img src="' + EA_BRAND.cur.mark + '" alt=""><span>' + EA_BRAND.cur.html + '</span>')); r.appendChild(p); return p; }
 
   // ------------------------------------------------------------------ intro animation
   function letters(w) { var o = ''; for (var i = 0; i < w.length; i++) o += '<u style="animation-delay:' + (1.95 + i * 0.06).toFixed(2) + 's">' + w.charAt(i) + '</u>'; return o; }
   function intro(done, light) {
     var r = ensureRoot(), fin = false;
-    r.innerHTML = '<div class="in-bloom"></div><div class="in-wrap' + (light ? ' light' : '') + '"><div class="in-logo"><svg class="in-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/></svg><img src="logo.svg" alt=""></div>' +
-      '<div class="in-word"><span class="w1">' + letters('ANI') + '</span><span class="w2">' + letters('ULTIMATIUM') + '</span></div><div class="in-tag">Anime · Movies · Live TV</div></div>';
+    var BR = window.EA_BRAND ? EA_BRAND.cur : { logo: 'logo.svg', w1: 'ANI', w2: 'ULTIMATIUM', tag: 'Anime \u00b7 Movies \u00b7 Live TV', id: 'ani' };
+    r.innerHTML = '<div class="in-bloom"></div><div class="in-wrap' + (light ? ' light' : '') + (BR.w1 ? '' : ' nowords') + '"><div class="in-logo"><svg class="in-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/></svg><img src="' + BR.logo + '" alt=""></div>' +
+      (BR.w1 ? '<div class="in-word"><span class="w1">' + letters(BR.w1) + '</span><span class="w2">' + letters(BR.w2) + '</span></div>' : '') + '<div class="in-tag">' + BR.tag + '</div></div>';
     set('ea_ifail', (get('ea_ifail', 0) | 0) + 1);                                      // cleared when the animation ends: if the page dies during it, the next start uses a lighter one (then none)
     function end() { if (fin) return; fin = true; clearTimeout(t); set('ea_ifail', 0); active = null; r.className = 'out'; setTimeout(function () { r.innerHTML = ''; done(); }, 260); }
     var t = setTimeout(end, 3300);
@@ -304,7 +305,7 @@
   }
   function boot(id) {
     activate(id);
-    var r = ensureRoot(); r.innerHTML = '<div class="in-load"><img src="logo.svg" alt=""></div>'; active = null;
+    var r = ensureRoot(); r.innerHTML = '<div class="in-load"><img src="' + (window.EA_BRAND ? EA_BRAND.cur.mark : 'logo.svg') + '" alt=""></div>'; active = null;
     loadApp();
   }
   // Fatal start-up problem: a clear screen with a way out instead of a black page
@@ -349,6 +350,7 @@
 
   // ------------------------------------------------------------------ run
   function run() {
+    if (window.EA_BRAND) EA_BRAND.paint();                                          // name, logo, colours (XPlayBox mode) before anything is drawn
     var l = profiles(), done = !!get('ea_onboard', false) && l.length > 0, switching = false;
     try { switching = sessionStorage.getItem('ea_switch') === '1'; sessionStorage.removeItem('ea_switch'); } catch (e) { /* ignore */ }
     var ifail = get('ea_ifail', 0) | 0;

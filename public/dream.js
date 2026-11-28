@@ -37,7 +37,7 @@
     var v = $('viewDream'), e = env(), mode = pickMode(e); v.innerHTML = '';
     var box = mk('div', 'dr-box', '');
     box.appendChild(mk('div', 'dr-logo', '<span>Dream</span>Stream'));
-    box.appendChild(mk('p', 'dr-lead', 'FlyStream, opened as its own page: its website, its player and its own controls. AniUltimatium only opens it; it does not read, copy or change anything on it.'));
+    box.appendChild(mk('p', 'dr-lead', 'FlyStream, opened as its own page: its website, its player and its own controls. ' + (window.EA_BRAND ? EA_BRAND.cur.name : 'AniUltimatium') + ' only opens it; it does not read, copy or change anything on it.'));
     var row = mk('div', 'dr-btns', '');
     row.appendChild(mk('button', 'btn primary focusable', 'Open FlyStream', { a: 'open', v: HOME }));
     row.appendChild(mk('button', 'btn focusable', 'Open the test movie page', { a: 'open', v: TEST }));
@@ -51,7 +51,7 @@
       box.appendChild(w);
     }
     box.appendChild(mk('div', 'dr-out', '')); box.lastChild.id = 'drOut';
-    box.appendChild(line('Why not inside AniUltimatium? FlyStream does not allow being embedded in another app or site (it answers framed pages with a decoy), so there is no in-app frame. It is shown as a page of its own instead.'));
+    box.appendChild(line('Why not inside ' + (window.EA_BRAND ? EA_BRAND.cur.name : 'AniUltimatium') + '? FlyStream does not allow being embedded in another app or site (it answers framed pages with a decoy), so there is no in-app frame. It is shown as a page of its own instead.'));
     v.appendChild(box);
   }
   function out(lines) { var o = $('drOut'); if (!o) return; o.innerHTML = ''; lines.forEach(function (t) { o.appendChild(line(t)); }); }
@@ -85,7 +85,7 @@
     // Samsung Tizen: ask the TV's own browser first (the app has no permission for this unless the TV allows it); otherwise warn and go in this window
     try {
       var ctl = new root.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', url, null, null, null);
-      root.tizen.application.launchAppControl(ctl, null, function () { out(['Opened in the TV’s own browser. Return there closes it and brings you back to AniUltimatium.']); },
+      root.tizen.application.launchAppControl(ctl, null, function () { out(['Opened in the TV’s own browser. Return there closes it and brings you back to ' + (window.EA_BRAND ? EA_BRAND.cur.name : 'AniUltimatium') + '.']); },
         function () { warn = url; paint(); out(['This TV did not open its own browser for the app.']); focusFirst(); });
     } catch (er) { warn = url; paint(); out(['This app is not allowed to start the TV’s browser, so it can only use this window.']); focusFirst(); }
   }

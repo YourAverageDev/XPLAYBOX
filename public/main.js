@@ -75,9 +75,14 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   if (ED_LITE && !store.get('ea_ui_lite2', false)) { store.set('ea_ui', 'modern'); store.set('ea_ui_lite2', true); }      // Lite: side-rail look (the Apple-TV style pill does not suit it)
   if (ED_LITE && store.get('ea_ui', 'modern') === 'cine') store.set('ea_ui', 'modern');
   if (window.EA_NOVARS && store.get('ea_ui', 'classic') !== 'classic') store.set('ea_ui', 'classic');        // engines without CSS variables (Tizen 3) always use the Classic look
+  // XPlayBox mode (ea_xpb, Settings; the build default comes from brand.js): the name, logo and colours come from window.EA_BRAND, the extra styling from body.xpb
+  var XPB = !!(window.EA_BRAND && EA_BRAND.on);
+  function brandName() { return window.EA_BRAND ? EA_BRAND.cur.name : 'AniUltimatium'; }
+  function xpbLookOk() { return !window.EA_NOVARS && !ED_LITE && !(window.EA_PROF && EA_PROF.lowEnd) && !LITE; }      // devices that can show the Cinematic look
+  if (XPB && store.get('ea_ui', null) === null && xpbLookOk()) store.set('ea_ui', 'cine');
   var UI_MODERN = store.get('ea_ui', 'classic') === 'modern';          // side rail look (its remote navigation differs)
   var UI_CINE = store.get('ea_ui', 'classic') === 'cine';              // Cinematic look: Apple TV style, floating top bar (navigates like Classic)
-  function bodyCls() { var pz = store.get('ea_pz', 'normal'); return (IS_TV ? 'tv' : 'desktop') + (ED_LITE ? ' ed-lite' : '') + (LITE ? ' lite' : '') + (UI_MODERN || UI_CINE ? ' ui-modern' : '') + (UI_CINE ? ' ui-cine' : '') + (pz === 'small' ? ' pz-s' : pz === 'large' ? ' pz-l' : ''); }
+  function bodyCls() { var pz = store.get('ea_pz', 'normal'); return (IS_TV ? 'tv' : 'desktop') + (ED_LITE ? ' ed-lite' : '') + (LITE ? ' lite' : '') + (UI_MODERN || UI_CINE ? ' ui-modern' : '') + (UI_CINE ? ' ui-cine' : '') + (XPB ? ' xpb' : '') + (pz === 'small' ? ' pz-s' : pz === 'large' ? ' pz-l' : ''); }
   document.body.className = bodyCls();
   // One layout, scaled to any window: 1080p TV -> 20px root, 1366x768 laptop -> ~14px root
   function applyScale() {
@@ -1366,7 +1371,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
     pmsg(movie ? 'Finding a stream…' : state.srcSkip.length ? 'Trying more sources… (' + state.srcSkip.length + ' checked)' : 'Finding an English-subbed stream…', true);
     state.srcCtl = !movie && window.AbortController ? new AbortController() : null;                  // Tizen 4 has no AbortController: stale answers are ignored instead
     var usedPre = false;
-    if (ED_LITE && !movie) { pmsg('Not available in AniUltimatium Lite.   Back: leave', false); return; }
+    if (ED_LITE && !movie) { pmsg('Not available in ' + brandName() + ' Lite.   Back: leave', false); return; }
     var lp = ED_LITE ? litePick() : null;
     if (ED_LITE && !lp) { pmsg('None of your add-ons gives streams yet.   Settings → Extra sources → Add-ons: add one such as Torrentio or MediaFusion, or sign in to Stremio from your phone.   Back: leave', false); return; }
     if (lp && lp.url) toast('Source: ' + lp.name);
@@ -1842,8 +1847,8 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   // When two layers show the same lines, this removes the front one (AniUltimatium's). Saved on the device; off by default.
   function hideOverlay() { return state.hideOv === undefined ? (state.hideOv = store.get('ea_ovl_off', false) === true) : state.hideOv; }
   function layerRow() {
-    return { key: 'layers', label: 'Subtitle layers (beta)', value: hideOverlay() ? 'Player only (front layer removed)' : 'Player + AniUltimatium',
-      change: function () { state.hideOv = !hideOverlay(); store.set('ea_ovl_off', state.hideOv); $('embedSubs').textContent = ''; toast('Subtitle layers (beta): ' + (state.hideOv ? 'AniUltimatium\u2019s front layer removed' : 'both layers shown')); } };
+    return { key: 'layers', label: 'Subtitle layers (beta)', value: hideOverlay() ? 'Player only (front layer removed)' : 'Player + ' + brandName(),
+      change: function () { state.hideOv = !hideOverlay(); store.set('ea_ovl_off', state.hideOv); $('embedSubs').textContent = ''; toast('Subtitle layers (beta): ' + (state.hideOv ? '' + brandName() + '\u2019s front layer removed' : 'both layers shown')); } };
   }
   function renderSubs() {
     state.subRaf = requestAnimationFrame(renderSubs);
@@ -1912,13 +1917,22 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   function applySubStyle() { $('player').setAttribute('data-subpos', String(subPos())); $('player').setAttribute('data-subsize', subSize()); }
   function setSubPos(v) { store.set('ea_subpos', v); applySubStyle(); toast('Subtitle position: ' + SUBPOS[v]); }
   // ----- app settings: one row per setting, OK cycles through the choices -----
-  var ACCENTS = { pink: '255,61,127', cyan: '0,200,230', violet: '150,110,255', green: '61,220,151', orange: '255,150,50', red: '235,64,64', blue: '64,132,255', gold: '240,190,50', teal: '20,184,166', white: '230,230,238' };
+  var ACCENTS = { pink: '255,61,127', cyan: '0,200,230', violet: '150,110,255', green: '61,220,151', orange: '255,150,50', red: '235,64,64', blue: '64,132,255', gold: '240,190,50', teal: '20,184,166', white: '230,230,238', xpb: '242,24,45' };
   function applyAccent() {
-    var k = store.get('ea_accent', 'pink'), rgb = ACCENTS[k] || ACCENTS.pink, p = rgb.split(',');
+    var k = store.get('ea_accent', window.EA_BRAND ? EA_BRAND.cur.accent : 'pink'), rgb = ACCENTS[k] || ACCENTS.pink, p = rgb.split(',');
     if (window.EA_setVars) { window.EA_setVars({ '--accent-rgb': rgb, '--accent': 'rgb(' + rgb + ')' }); return; }        // Tizen 3: no CSS variables (novars.js)
     var r = document.documentElement.style; r.setProperty('--accent-rgb', rgb); r.setProperty('--accent', 'rgb(' + rgb + ')');
   }
   var QOPTS = [['auto', 'Auto'], ['1080', '1080p'], ['720', '720p'], ['480', '480p']];
+  // XPlayBox mode: a saved choice here wins over the build default (the .wgt and .apk are built with it ON). Turning it on also picks the Cinematic look where the device can show it; turning it off puts the old look back.
+  function setXpb(on) {
+    XPB = !!on; EA_BRAND.set(on);
+    CUSTOMSET.forEach(function (r) { if (r[0] === 'ea_accent') r[2] = EA_BRAND.cur.accent; });                    // the accent's default follows the brand (XPlayBox red / pink)
+    if (on) { var cur = store.get('ea_ui', 'classic'); if (cur !== 'cine' && xpbLookOk()) { store.set('ea_ui_prev', cur); store.set('ea_ui', 'cine'); UI_MODERN = false; UI_CINE = true; } }
+    else { var prev = store.get('ea_ui_prev', null); if (prev && store.get('ea_ui', 'classic') === 'cine') { store.set('ea_ui', prev); UI_MODERN = prev === 'modern'; UI_CINE = false; } try { localStorage.removeItem('ea_ui_prev'); } catch (e) { /* ignore */ } }
+    document.body.className = bodyCls(); applyAccent(); if (state.hero.length) showHero(state.heroIdx, true); if (state.cache[state.mode]) state.rowsDirty = true;
+    paintSettingsApp(); toast(on ? 'XPlayBox mode on' : 'XPlayBox mode off');
+  }
   var APPSET = [
     ['ea_engine', 'Player engine (Samsung TVs)', 'auto', [['auto', 'Auto (AVPlay on Tizen 4)'], ['avplay', 'Samsung AVPlay'], ['html5', 'Standard HTML5']]],
     ['ea_tlang', 'Titles', 'en', [['en', 'English'], ['romaji', 'Romaji (Japanese)']]],
@@ -1959,7 +1973,8 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   }
   var SHOWN = [[true, 'Shown'], [false, 'Hidden']];
   var CUSTOMSET = [
-    ['ea_accent', 'Accent colour', 'pink', [['pink', 'Pink'], ['red', 'Red'], ['orange', 'Orange'], ['gold', 'Gold'], ['green', 'Green'], ['teal', 'Teal'], ['cyan', 'Cyan'], ['blue', 'Blue'], ['violet', 'Violet'], ['white', 'White']], applyAccent],
+    ['ea_xpb', 'XPlayBox mode', window.EA_BRAND ? EA_BRAND.buildDefault : false, [[true, 'On'], [false, 'Off · AniUltimatium']], function (v) { setXpb(v === true || v === 'true'); }],
+    ['ea_accent', 'Accent colour', window.EA_BRAND ? EA_BRAND.cur.accent : 'pink', [['xpb', 'XPlayBox red'], ['pink', 'Pink'], ['red', 'Red'], ['orange', 'Orange'], ['gold', 'Gold'], ['green', 'Green'], ['teal', 'Teal'], ['cyan', 'Cyan'], ['blue', 'Blue'], ['violet', 'Violet'], ['white', 'White']], applyAccent],
     ['ea_c_anime', 'Anime (and its Schedule)', true, SHOWN, applyCats],
     ['ea_c_movies', 'Movies', true, SHOWN, applyCats],
     ['ea_c_tv', 'TV Shows', true, SHOWN, applyCats],
@@ -1989,6 +2004,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
     ea_tlang: 'Show anime titles in English or in Romaji (the Japanese name written in Latin letters).',
     ea_pz: 'How big the posters are in the rows. Smaller shows more titles at once.',
     ea_airbadge: 'A small badge on anime that shows the countdown to the next episode.',
+    ea_xpb: 'Changes the whole app to XPlayBox: its logo, name, colours and a cleaner look. Off is the original AniUltimatium.',
     ea_ui: 'Classic is lightest for older TVs. Modern adds a side rail. Cinematic is the Apple TV style top bar and big banner.',
     ea_start: 'The page that opens when you start the app.',
     ea_autonext: 'When an episode ends, the next one starts by itself after a short countdown.',
@@ -2814,7 +2830,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   // ----- first-run notice (controls) with "Don't show again" -----
   // ----- Navigation tutorial: a few cards with a drawn remote; first start of Lite, and Settings → Tips -----
   var TOUR = [
-    ['Welcome' + (ED_LITE ? ' to AniUltimatium Lite' : ''), ED_LITE ? 'AniUltimatium Lite comes with nothing to watch built in: it plays what you add — your add-ons, your debrid account, your IPTV playlist and your own direct streams. This short tour shows how to get around with the remote.' : 'This short tour shows how to get around with the remote.', ''],
+    ['Welcome' + (ED_LITE ? ' to ' + brandName() + ' Lite' : ''), ED_LITE ? brandName() + ' Lite comes with nothing to watch built in: it plays what you add — your add-ons, your debrid account, your IPTV playlist and your own direct streams. This short tour shows how to get around with the remote.' : 'This short tour shows how to get around with the remote.', ''],
     ['Move and select', 'The arrow keys move the white highlight. OK opens or plays what is highlighted. Back (Return) goes one step back; on the first page it asks before closing the app.', 'arrows'],
     ED_LITE ? ['The side menu', 'Press Left until you reach the menu on the left. Up and Down move between pages (Movies, TV Shows, Live TV, Direct stream, Gamehub, Search, Settings…). Right goes back into the page.', 'arrows'] : ['The top bar', 'Press Up until you reach the bar at the top. Left and Right move between pages (Movies, TV Shows, Live TV, Gamehub, Search, Settings…). Down goes back into the page.', 'up'],
     ['The big banner', 'On Play, Left shows the previous title; on View Details, Right shows the next. Down moves to the rows, where Left and Right scroll through the titles.', 'lr'],
@@ -2846,7 +2862,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
     var g = $('gate'); if (!g) { g = el('div', ''); g.id = 'gate'; document.body.appendChild(g); }
     if (state.view !== 'gate') state.gatePrev = state.view;
     state.view = 'gate'; clearInterval(state.gPoll);
-    g.innerHTML = '<div class="gbox"><div class="gleft"><div class="gbrand">AniUltimatium <b>Lite</b></div><h1>Connect your add-ons</h1>' +
+    g.innerHTML = '<div class="gbox"><div class="gleft"><div class="gbrand">' + brandName() + ' <b>Lite</b></div><h1>Connect your add-ons</h1>' +
       '<p>Lite plays only what you add. Scan the code with your phone, sign in to your <b>Stremio</b> account (or send your <b>Nuvio</b> / Stremio add-on addresses) and choose the add-ons to bring here.</p>' +
       '<ol><li>Scan the QR code with your phone camera.</li><li>Sign in to Stremio and tick your add-ons.</li><li>Press <b>Send to my TV</b>. This screen continues by itself.</li></ol>' +
       '<div id="gMsg" class="gmsg">Getting a code…</div><div class="setrow"><button id="gNew" class="btn primary focusable">New code</button><button id="gSkip" class="btn focusable">Skip for now</button></div><div class="gnote">You can connect your add-ons later in Settings → Extra sources → Add-ons.</div></div>' +
@@ -2918,7 +2934,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
     if (exitBox) { exitBox.__close(); return; }
     if (!canExit()) return;                                                                          // a web page cannot close itself
     var prev = state.focusEl, sel = 1;
-    exitBox = el('div', 'exitask', '<div class="ex-box"><h3>Exit Aniultimatium?</h3><p>Are you sure you want to exit?</p><div class="ex-btns"><button class="btn ex-yes">Yes, exit</button><button class="btn ex-no">No</button></div></div>');
+    exitBox = el('div', 'exitask', '<div class="ex-box"><h3>Exit ' + brandName() + '?</h3><p>Are you sure you want to exit?</p><div class="ex-btns"><button class="btn ex-yes">Yes, exit</button><button class="btn ex-no">No</button></div></div>');
     var yes = exitBox.querySelector('.ex-yes'), no = exitBox.querySelector('.ex-no');
     function paint() { yes.className = 'btn ex-yes' + (sel === 0 ? ' focused' : ''); no.className = 'btn primary ex-no' + (sel === 1 ? ' focused' : ''); }
     function close() { document.removeEventListener('keydown', onKey, true); if (exitBox && exitBox.parentNode) exitBox.parentNode.removeChild(exitBox); exitBox = null; if (prev && document.body.contains(prev)) setFocus(prev, true); }
