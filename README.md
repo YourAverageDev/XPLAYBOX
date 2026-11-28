@@ -1,25 +1,26 @@
 <p align="center"><img src="docs/xpb-logo.png" width="180" alt="XPlayBox"></p>
 
 
-# XPLAYBOX — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
-
-> **XPLAY ULTRA apps are officially available on Unlinked, code: `9B671025`.**
+# XPlayBox — free IPTV player (M3U & Xtream), Movie, TV show  and anime app for Samsung Tizen, Android TV and Fire TV
 
 > **A free, open-source TV app with a fast IPTV player.** Add your own M3U playlist or Xtream login (from your phone, with a QR code), browse 50,000+ channels without the screen freezing,
 > use a TV guide, favorites and fast zapping, and also watch English sub & dub anime, movies and TV shows. Runs on **Samsung Tizen 3.0+ (2017 and newer)**, **Android TV**, **Fire TV** and in any browser.
 > It provides no channels: you bring your own playlist, or start with free public channel lists.
 
 > # Polite Request
-> Hello everyone! ❤️ I’ve been working consistently to improve XPLAYBOX and bring you regular updates. It’s been a challenging journey, and honestly, I’m starting to feel exhausted and running low on funds to keep things going.
-I have just one small request: **if you’ve enjoyed using AniUltimatium, please consider giving the project a ⭐ on GitHub!** It may seem like a small gesture, but it means a lot to me. Your support motivates me to keep improving the app and helps more people discover it.
+> Hello everyone! ❤️ I’ve been working consistently to improve XPlayBox and bring you regular updates. It’s been a challenging journey, and honestly, I’m starting to feel exhausted and running low on funds to keep things going.
+I have just one small request: **if you’ve enjoyed using XPlayBox, please consider giving the project a ⭐ on GitHub!** It may seem like a small gesture, but it means a lot to me. Your support motivates me to keep improving the app and helps more people discover it.
 Thank you to everyone who has used the app, shared feedback, reported bugs, or supported the project in any way. I genuinely appreciate every bit of support. ❤️
-**AniUltimatium will always remain FREE and OPENSOURCE.**These are the values I want this project to stand by, and I’m committed to preserving them.
+**XPlayBox will always remain FREE and OPENSOURCE.**These are the values I want this project to stand by, and I’m committed to preserving them.
 Thank you for being part of this journey! 🙏
 
 
-**Aniultimatium is an app for Samsung TVs, Android TV and Amazon Fire TV sticks (Fire Stick, Fire TV Cube and Fire TV TVs).** Samsung gets the `.wgt` (Tizen 4.0+, 2018 and newer) and Android TV / Fire TV gets the `.apk` (Android 5.0 / Fire OS 5 and newer).
+**XPlayBox is an app for Samsung TVs, Android TV and Amazon Fire TV sticks (Fire Stick, Fire TV Cube and Fire TV TVs).** Samsung gets the `.wgt` (Tizen 4.0+, 2018 and newer) and Android TV / Fire TV gets the `.apk` (Android 5.0 / Fire OS 5 and newer).
 
 This app combines all anime apis into one.
+
+## XPlayBox mode
+XPlayBox is the app's own look and name. In **Settings → Customize → XPlayBox mode** you turn it on or off (it is **on by default** in the Samsung `.wgt` and Android `.apk`; the website follows your saved choice). It brings the XPlayBox logo, name and colours, a labelled floating top bar, a big hero with the title logo, cleaner rows, a movie page that slides up, and smooth scrolling on PC. On older TVs (Classic look, Tizen 3 and 4) it only changes the logo, name and colours, so they stay light. How it works and how to build the apps: [docs/XPLAYBOX.md](docs/XPLAYBOX.md).
 
 ## Quick facts
 | | |
@@ -40,10 +41,10 @@ This app combines all anime apis into one.
 | **Cost** | Free. No ads in our own player except a banner ad when you pause the player. Hosted on a free Cloudflare Worker, or run it at home with `npm start` |
 | **Install** | Samsung: sideload `Aniultimatium.wgt` with [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases) (no store account needed). Android TV / Fire TV: install `Aniultimatium.apk` ([steps](docs/ANDROID.md)) |
 
-## How Aniultimatium compares
+## How XPlayBox compares
 *Checked October 2026 from public store pages and READMEs; things change, so check each project's own page. "Not found" means I could not find it, not that it is impossible.*
 
-| | **XPLAYBOX** | **AniLiberty** | **AnikenTV** | **IPTV players** (AquaPlay IPTV, Smart IPTV, IPTV Smarters, TiviMate) | **Official apps** (Crunchyroll, Netflix, …) |
+| | **XPlayBox** | **AniLiberty** | **AnikenTV** | **IPTV players** (AquaPlay IPTV, Smart IPTV, IPTV Smarters, TiviMate) | **Official apps** (Crunchyroll, Netflix, …) |
 |---|---|---|---|---|---|
 | Samsung Tizen TV (including 2018, Tizen 4) | **Yes** (`.wgt`, tested down to a Chromium 56 engine) | Not found | No (Android TV only) | Some (e.g. Smart IPTV, AquaPlay) | Yes, store apps |
 | Android TV / Fire TV | **Yes** (`.apk`) | Android and Android TV apps | Android TV / Google TV | Mostly | Yes |
@@ -55,10 +56,10 @@ This app combines all anime apis into one.
 | Free and open source | **Yes** | Free; source on its project pages | Free; source not published in its repo | Mostly paid or ad-supported | Subscription |
 | Still being updated | **Yes** | **Appears to have stopped:** the newest version I found is 2.14.2 (26 Jan 2026, RuStore) | Yes at the time of checking | Varies | Yes |
 
-### XPLAYBOX and AnikenTV, side by side
-AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own README) is a good-looking native anime client, and its screenshots show a Schedule, a Library with statuses and a notifications screen. Aniultimatium covers the same ground and adds the things below. *Source: AnikenTV's README and screenshots; I have not run it, so this compares features, not speed or stability.*
+### XPlayBox and AnikenTV, side by side
+AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own README) is a good-looking native anime client, and its screenshots show a Schedule, a Library with statuses and a notifications screen. XPlayBox covers the same ground and adds the things below. *Source: AnikenTV's README and screenshots; I have not run it, so this compares features, not speed or stability.*
 
-| | **XPLAYBOX** | **AnikenTV** |
+| | **XPlayBox** | **AnikenTV** |
 |---|---|---|
 | Where it runs | Samsung Tizen 3.0+ (`.wgt`), Android TV, Fire TV (`.apk`), browsers | Android TV / Google TV (Android 5.1+) |
 | What it plays | Anime, movies, TV shows **and** your own IPTV playlist (M3U / Xtream, 30,000+ channels) | Anime |
@@ -75,9 +76,9 @@ AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own RE
 | Open source | Yes (this repository) | App source is not published in its repo |
 | Accounts | AniList | AniList and MyAnimeList |
 
-**Where AnikenTV is ahead:** it is a native app (the system decodes video directly, which a WebView app like ours cannot match), it lists more scraper providers by name, it also syncs MyAnimeList, and it has a Discord community. Aniultimatium's Android app is a WebView, tested in a browser and against mock servers but not yet on a wide range of devices.
+**Where AnikenTV is ahead:** it is a native app (the system decodes video directly, which a WebView app like ours cannot match), it lists more scraper providers by name, it also syncs MyAnimeList, and it has a Discord community. XPlayBox's Android app is a WebView, tested in a browser and against mock servers but not yet on a wide range of devices.
 
-**What XPLAYBOX offers on top**
+**What XPlayBox offers on top**
 - **One app for three jobs:** anime, movies and TV, and your own IPTV playlist, instead of three apps. The same code runs on Samsung (including 2018 TVs), Android TV and Fire TV.
 - **Made for old TVs too:** Tizen 4 gets its own Classic look, Fast mode, Samsung AVPlay and a start-up safe mode; most anime apps skip these TVs.
 - **Sources that heal themselves:** SourceIQ learns which anime source really plays on your TV and routes around failing ones.
@@ -92,7 +93,7 @@ AnikenTV (a fork of the Anilili app, Android TV / Google TV only, per its own RE
 - The Android app and AVPlay were tested in a browser and against mock servers, not on every device.
 
 ## IPTV player at a glance
-Aniultimatium's **Live TV** is built for people who already have an IPTV provider (or want free public channels) and want it to feel quick on a TV remote.
+XPlayBox's **Live TV** is built for people who already have an IPTV provider (or want free public channels) and want it to feel quick on a TV remote.
 
 - **Fast with huge lists.** A 30,000-channel Xtream list shows its first rows after about 0.1 s and is ready in about 0.6 s; reopening a saved list needs no download. Parsing runs in a background thread, the lists only draw what is on screen, and holding Down never exceeded 41 ms per frame in a test with the CPU slowed 4×. [Measured numbers](#live-tv-iptv).
 - **Add a playlist from your phone** with a code or QR scan, or type an Xtream login / M3U link, or pick free public channels by country, category or language.
@@ -103,9 +104,9 @@ Aniultimatium's **Live TV** is built for people who already have an IPTV provide
 - **Free and open source,** no account, no ads in the player. Details: [docs/IPTV.md](docs/IPTV.md).
 
 ### Choosing an IPTV player for a TV: what to check
-Apps such as AquaPlay IPTV, Smart IPTV, IPTV Smarters Player, TiviMate and Kodi's PVR clients all play your provider's playlist; they differ in cost, platforms, speed and features. Aniultimatium has not been compared feature-by-feature with them here, so check what matters to you against these facts about Aniultimatium:
+Apps such as AquaPlay IPTV, Smart IPTV, IPTV Smarters Player, TiviMate and Kodi's PVR clients all play your provider's playlist; they differ in cost, platforms, speed and features. XPlayBox has not been compared feature-by-feature with them here, so check what matters to you against these facts about XPlayBox:
 
-| You want | XPLAYBOX |
+| You want | XPlayBox |
 |---|---|
 | Free, no subscription or account | Yes, free and open source |
 | Samsung Tizen TV support, including 2017 and 2018 models | Yes (Tizen 3.0+), installed as a `.wgt` by sideloading |
@@ -117,18 +118,18 @@ Apps such as AquaPlay IPTV, Smart IPTV, IPTV Smarters Player, TiviMate and Kodi'
 | Parental control | Adult groups hidden by default, 4-digit PIN to show them |
 | Works in a laptop browser | Yes (HLS streams) |
 
-**Choose something else if you need:** Xtream movies and series (VOD), catch-up or recording, DRM-protected channels, LG webOS or Apple TV apps, a store-listed app with official support, or a built-in channel subscription. Aniultimatium does not include any.
+**Choose something else if you need:** Xtream movies and series (VOD), catch-up or recording, DRM-protected channels, LG webOS or Apple TV apps, a store-listed app with official support, or a built-in channel subscription. XPlayBox does not include any.
 
 ## Screenshots
 | Home | Search |
 |---|---|
-| ![Aniultimatium home screen for Samsung Tizen TVs with trending anime rows](docs/screenshots/home.jpg) | ![Anime search results in Aniultimatium](docs/screenshots/search.jpg) |
+| ![XPlayBox home screen for Samsung Tizen TVs with trending anime rows](docs/screenshots/home.jpg) | ![Anime search results in XPlayBox](docs/screenshots/search.jpg) |
 
 | Show page with episodes | Player settings: audio sub/dub, subtitles and source status |
 |---|---|
-| ![Anime detail page with episode list, AniList status and Play button](docs/screenshots/detail.jpg) | ![Aniultimatium player menu on a Samsung TV: audio (Japanese or English dub), subtitles, speed and source selection](docs/screenshots/player-menu.jpg) |
+| ![Anime detail page with episode list, AniList status and Play button](docs/screenshots/detail.jpg) | ![XPlayBox player menu on a Samsung TV: audio (Japanese or English dub), subtitles, speed and source selection](docs/screenshots/player-menu.jpg) |
 
-## Why choose Aniultimatium on a Samsung TV
+## Why choose XPlayBox on a Samsung TV
 - **Made for Tizen first.** Most anime apps target phones or PCs. This one is a Tizen web app: remote navigation, TV-safe layout, hardware Back key, and an
   old-engine compatibility layer so it also works on 2018 TVs (v1.04 fixed a "no video / no scrolling" bug on Tizen 4).
 - **English sub *and* dub.** Switch Japanese / English dub in the player (Up, then Audio), pick any subtitle language, nudge subtitle timing by ±0.5 s, and move subtitles up or down (low by default) or change their size.
@@ -144,7 +145,7 @@ Apps such as AquaPlay IPTV, Smart IPTV, IPTV Smarters Player, TiviMate and Kodi'
 - **Open and self-hostable.** The whole project, including the backend and the tests, is in this repository.
 
 ## Gamehub
-Aniultimatium has a **Gamehub** tab with games that play full screen inside the app, on Samsung TVs, Android TV / Fire TV, phones and PCs.
+XPlayBox has a **Gamehub** tab with games that play full screen inside the app, on Samsung TVs, Android TV / Fire TV, phones and PCs.
 The games load from the website (they are not packed into the `.wgt` / `.apk`), so they need internet and update without a new app release.
 You can hide the tab in Settings → Customize.
 
@@ -157,7 +158,7 @@ Game pads (PlayStation, Xbox and other standard controllers), keyboard, mouse an
 OmniRift runs on 2019 and newer Samsung TVs (Tizen 5+); TVs open it in its lighter TV mode.
 
 ## Install on Android TV and Fire TV
-Get XPLAYBOX FROM THE LATEST RELEASE
+Get XPlayBox FROM THE LATEST RELEASE
 
 - **Downloader (Fire TV and Android TV):** install the **Downloader** app, open it and enter the code **`1881056`** or use the shortener URL http://aftv.news/1881056 . It downloads `Aniultimatium.apk`; press Install.
 - **Send Files to TV:** download `Aniultimatium.apk` on your phone or computer, send it to the TV with the **Send Files to TV** app (both on the same Wi-Fi), then open the file on the TV and install it. This is the normal way to sideload on Android TV.
@@ -166,18 +167,18 @@ Get XPLAYBOX FROM THE LATEST RELEASE
 You may need to allow "Install unknown apps" for Downloader / your file manager once. Step by step: [docs/ANDROID.md](docs/ANDROID.md). Minimum Android 5.0 / Fire OS 5.
 
 ## Install on a Samsung TV
-1. Download `Aniultimatium.wgt` from the [latest release](https://github.com/AdvaithAvinash/AniUltimatium/releases/latest/download/Aniultimatium.wgt) (this link always downloads the newest build).
+1. Download `Aniultimatium.wgt` from the [latest release](https://github.com/YourAverageDev/XPLAYBOX/releases/latest/download/Aniultimatium.wgt) (this link always downloads the newest build).
 2. Use apps2samsung: https://github.com/Apps2Samsung/Apps2Samsung/releases to install, use custom wtg file and install. Thanks to apps2samsung without it the project would not have been possible.
-3. Open **Aniultimatium** on the TV. The first start walks you through choosing a profile, an optional 4-digit lock, an optional AniList link and your look (Classic, Modern or Cinematic).
+3. Open **XPlayBox** on the TV. The first start walks you through choosing a profile, an optional 4-digit lock, an optional AniList link and your look (Classic, Modern or Cinematic).
 
 Samsung TVs need Developer Mode for sideloading (Apps screen, type 12345, Developer mode ON, enter your computer's IP, reboot). Apps2Samsung walks through it.
 
 ## FAQ
 **What is a good free IPTV player for a Samsung Tizen TV?**
-Aniultimatium is a free, open-source IPTV player that runs on Samsung Tizen 3.0+ (2017 and newer) as well as Android TV, Fire TV and browsers. Add your own M3U playlist or Xtream login (from a phone with a code or QR), and it handles lists of 50,000+ channels without freezing. See [IPTV player at a glance](#iptv-player-at-a-glance) and the [checklist](#choosing-an-iptv-player-for-a-tv-what-to-check) for how to compare it with other players.
+XPlayBox is a free, open-source IPTV player that runs on Samsung Tizen 3.0+ (2017 and newer) as well as Android TV, Fire TV and browsers. Add your own M3U playlist or Xtream login (from a phone with a code or QR), and it handles lists of 50,000+ channels without freezing. See [IPTV player at a glance](#iptv-player-at-a-glance) and the [checklist](#choosing-an-iptv-player-for-a-tv-what-to-check) for how to compare it with other players.
 
-**Is Aniultimatium an alternative to AquaPlay IPTV?**
-It does the same core job (plays your own IPTV provider's M3U or Xtream playlist on a TV) and is free and open source. Compare on the [checklist above](#choosing-an-iptv-player-for-a-tv-what-to-check): Aniultimatium adds phone/QR setup, a worker-based loader measured at about 0.6 s for 30,000 channels, a TV guide with time shift, a parental PIN, and Tizen, Android TV and Fire TV builds from one codebase. It does not include Xtream movies/series, catch-up or recording, and it ships no channels.
+**Is XPlayBox an alternative to AquaPlay IPTV?**
+It does the same core job (plays your own IPTV provider's M3U or Xtream playlist on a TV) and is free and open source. Compare on the [checklist above](#choosing-an-iptv-player-for-a-tv-what-to-check): XPlayBox adds phone/QR setup, a worker-based loader measured at about 0.6 s for 30,000 channels, a TV guide with time shift, a parental PIN, and Tizen, Android TV and Fire TV builds from one codebase. It does not include Xtream movies/series, catch-up or recording, and it ships no channels.
 
 **Does it come with channels?** No. You add your provider's playlist, or choose free public channels (community lists; what plays depends on your region).
 
@@ -187,7 +188,7 @@ It does the same core job (plays your own IPTV provider's M3U or Xtream playlist
 
 **What is the best anime app for Samsung smart TVs?**
 It depends on what you need. For *licensed* catalogues use the official apps (Crunchyroll, Netflix, Prime Video and others). If you want a **free, open-source anime app
-built specifically for Samsung Tizen TVs, with English sub and dub, remote-first controls, automatic source fallback and AniList sync**, Aniultimatium is made for exactly that,
+built specifically for Samsung Tizen TVs, with English sub and dub, remote-first controls, automatic source fallback and AniList sync**, XPlayBox is made for exactly that,
 and that is the gap it is designed to be the best at. Phone/PC apps and website wrappers generally are not built for a TV remote or for Tizen's older browser.
 
 **Does it work on 2017 Samsung TVs (Tizen 3.0)?**
@@ -298,14 +299,14 @@ Link your AniList account in **Account → AniList**. On the TV press *Link AniL
   and *Play* continues from your AniList progress.
 
 One-time setup (AniList requires an API client): go to https://anilist.co/settings/developer → *Create new client*, name it
-Aniultimatium, Redirect URL `https://<your worker>.workers.dev/link.html`, save, and put the client **ID** into
+XPlayBox, Redirect URL `https://<your worker>.workers.dev/link.html`, save, and put the client **ID** into
 `wrangler.jsonc` → `"vars": { "ANILIST_CLIENT_ID": "<id>" }` (or the env var for `npm start`). Linking codes are kept in the Worker's Durable Object storage (see Deploy).
 
 If AniList sign-in sends you back to a broken page, the client's Redirect URL still points to an old address (for example the retired Vercel site):
 open https://anilist.co/settings/developer, edit the client and set the Redirect URL to exactly `https://<your worker>.workers.dev/link.html`.
 
 ## Live TV (IPTV)
-A fast IPTV section for your **own** playlist. Aniultimatium does not provide, host or link to any paid channels: you add what your provider gave you, or start with the free public channel lists (community-maintained, availability varies by region).
+A fast IPTV section for your **own** playlist. XPlayBox does not provide, host or link to any paid channels: you add what your provider gave you, or start with the free public channel lists (community-maintained, availability varies by region).
 
 **Adding a playlist** (Live TV tab):
 - **Add with your phone**: the TV shows a 6-character code; open `/add.html` on your phone, enter the code and your provider's details (no typing on the remote). The server keeps it for at most 10 minutes and forgets it once the TV has received it.
@@ -342,7 +343,7 @@ The website can be put behind [Anubis](https://github.com/TecharoHQ/anubis), a p
 The **DreamStream** tab opens [FlyStream](https://flystream.net) as its own full page (its website and player; nothing is read or copied). FlyStream refuses to be embedded, so there is no in-app frame; how it opens per device and what was and was not tested is in [docs/DREAMSTREAM.md](docs/DREAMSTREAM.md).
 
 ## Live Sports (Matchora)
-The **Sports** tab lists live and scheduled matches from [Matchora](https://matchora.pro) (`/api/v1/live`, `/schedule`, `/events/{id}`): league-grouped cards with team crests, scores, a LIVE badge with the match minute, viewers and the number of channels, sport chips (All Sports, Soccer, ...; your choice is remembered), **Live Now**, a 7-day picker in your own time zone, **Only with channels** and a Refresh button. The open list refreshes itself every minute (the data module caches for 30 s to 2 min, retries a 502 once, backs off on 429 and falls back to the last list on errors). Red on the remote also refreshes. It can be hidden in Settings -> Customize; AniUltimatium Lite does not include it (no hosted players).
+The **Sports** tab lists live and scheduled matches from [Matchora](https://matchora.pro) (`/api/v1/live`, `/schedule`, `/events/{id}`): league-grouped cards with team crests, scores, a LIVE badge with the match minute, viewers and the number of channels, sport chips (All Sports, Soccer, ...; your choice is remembered), **Live Now**, a 7-day picker in your own time zone, **Only with channels** and a Refresh button. The open list refreshes itself every minute (the data module caches for 30 s to 2 min, retries a 502 once, backs off on 429 and falls back to the last list on errors). Red on the remote also refreshes. It can be hidden in Settings -> Customize; XPlayBox Lite does not include it (no hosted players).
 
 Open a match and choose how to watch:
 - **Matchora player:** Matchora's own embedded page (`https://matchora.pro/embed/...`, also `es.matchora.pro`). Matchora publishes no direct stream addresses, and none are made up. Only addresses on Matchora's own hosts are ever put in the frame (`matchora.to` is never loaded; its channel links are rewritten to `matchora.pro`). Left/Right change channel, OK selects the player, Back leaves (the Samsung / Android hardware Back works inside the frame too). A channel that does not open is only moved down the list for a few minutes, never hidden.
@@ -391,7 +392,7 @@ Code: `public/matchora.js` (all Matchora knowledge, tests against real captured 
 ## Add-ons (Stremio)
 Torrentio, Comet and Peerflix come preinstalled and on. Settings → Extra sources → Add-ons: OK switches one off; Send from phone (QR) lets you remove or restore them, sign in to your Stremio account (the password goes from your phone straight to Stremio, never to our server) and send your own add-ons to the TV. Pairing uses a Durable Object, not KV, so it stays far under Cloudflare's free limits.
 
-## AniUltimatium Lite
+## XPlayBox Lite
 A separate Samsung TV app in this same repository (`AniultimatiumLite.wgt`, built with `python3 tools/build_wgt.py --lite`; on the web it is `/lite.html`, same server). It ships **no content source**: no hosted players, no scrapers, no built-in channel lists. It only plays what the viewer adds. Its playback goes through `lib/lite.js` (`action=lite_sources`), which uses only the viewer's add-ons (`lib/addons.js`).
 - **First start:** a navigation tutorial, then a sign-in screen: scan a QR code, sign in to Stremio on the phone (or send Nuvio / Stremio add-on addresses) and choose the add-ons to bring. The password goes from the phone to Stremio only. It can be skipped (*Skip for now*) and done later in Settings → Extra sources → Add-ons.
 - **Preinstalled add-ons give information only, never video** (switch off on the TV, remove or restore from the phone): Cinemeta (titles), WatchHub (links to where a title streams legally), OpenSubtitles v3 and SubMaker (subtitles; configure SubMaker on its own page first).
@@ -403,4 +404,4 @@ A separate Samsung TV app in this same repository (`AniultimatiumLite.wgt`, buil
 Both apps also have **Watch on phone** on every title page: a QR code that opens the same title in the browser on your phone.
 
 ## Licence
-Aniultimatium's own code is released under the [MIT licence](LICENSE). Third-party parts keep their own licences: see [NOTICE.md](NOTICE.md).
+XPlayBox's own code is released under the [MIT licence](LICENSE). Third-party parts keep their own licences: see [NOTICE.md](NOTICE.md).
