@@ -9,8 +9,6 @@ Files: **`Aniultimatium.wgt`** (Samsung Tizen), **`AniultimatiumLite.wgt`** (Sam
 - **Not verified:** nothing was tried on a real TV or phone. The new look was checked in a desktop browser on the Cinematic look only (with sample movie data); the Classic look keeps only the logo, name and colours. Redeploy the Worker for the website.
 
 ## What was new in v1.34 (XPlayBox mode)
-
-## What is new in v1.34
 - **XPlayBox mode:** Settings → Customize → **XPlayBox mode**. On: the XPlayBox logo, name and colours everywhere, and a cleaner look (Cinematic look where the device can show it). Off: AniUltimatium exactly as before. The Samsung and Android apps default to **On**; a choice saved in Settings wins. The website stays **Off** by default. Details: docs/XPLAYBOX.md.
 - The "officially available on Unlinked" bar is hidden in XPlayBox mode.
 - **Not verified:** nothing was tried on a real TV; the Android build in this release comes from the CI runner and its XPlayBox icons have not been looked at on a device. The logo is the owner's; licence/permission for it is the owner's responsibility.
