@@ -82,7 +82,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   if (XPB && store.get('ea_ui', null) === null && xpbLookOk()) store.set('ea_ui', 'cine');
   var UI_MODERN = store.get('ea_ui', 'classic') === 'modern';          // side rail look (its remote navigation differs)
   var UI_CINE = store.get('ea_ui', 'classic') === 'cine';              // Cinematic look: Apple TV style, floating top bar (navigates like Classic)
-  function bodyCls() { var pz = store.get('ea_pz', 'normal'); return (IS_TV ? 'tv' : 'desktop') + (ED_LITE ? ' ed-lite' : '') + (LITE ? ' lite' : '') + (UI_MODERN || UI_CINE ? ' ui-modern' : '') + (UI_CINE ? ' ui-cine' : '') + (XPB ? ' xpb' : '') + (pz === 'small' ? ' pz-s' : pz === 'large' ? ' pz-l' : ''); }
+  function bodyCls() { var pz = store.get('ea_pz', 'normal'); return (IS_TV ? 'tv' : 'desktop') + (ED_LITE ? ' ed-lite' : '') + (LITE ? ' lite' : '') + (UI_MODERN || UI_CINE ? ' ui-modern' : '') + (UI_CINE ? ' ui-cine' : '') + (XPB ? ' xpb' + (store.get('ea_xpb_bar', 'labels') === 'icons' ? ' xpb-icons' : '') + (store.get('ea_xpb_film', true) === false ? ' xpb-nofilm' : '') + (store.get('ea_xpb_motion', true) === false ? ' xpb-still' : '') : '') + (pz === 'small' ? ' pz-s' : pz === 'large' ? ' pz-l' : ''); }
   document.body.className = bodyCls();
   // One layout, scaled to any window: 1080p TV -> 20px root, 1366x768 laptop -> ~14px root
   function applyScale() {
@@ -1974,6 +1974,9 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   var SHOWN = [[true, 'Shown'], [false, 'Hidden']];
   var CUSTOMSET = [
     ['ea_xpb', 'XPlayBox mode', window.EA_BRAND ? EA_BRAND.buildDefault : false, [[true, 'On'], [false, 'Off · AniUltimatium']], function (v) { setXpb(v === true || v === 'true'); }],
+    ['ea_xpb_bar', 'XPlayBox top bar', 'labels', [['labels', 'Names written out'], ['icons', 'Icons only']], function () { document.body.className = bodyCls(); }],
+    ['ea_xpb_film', 'XPlayBox film-strip accents', true, [[true, 'On'], [false, 'Off']], function () { document.body.className = bodyCls(); }],
+    ['ea_xpb_motion', 'XPlayBox animations', true, [[true, 'Smooth'], [false, 'Off · lightest']], function () { document.body.className = bodyCls(); }],
     ['ea_accent', 'Accent colour', window.EA_BRAND ? EA_BRAND.cur.accent : 'pink', [['xpb', 'XPlayBox red'], ['pink', 'Pink'], ['red', 'Red'], ['orange', 'Orange'], ['gold', 'Gold'], ['green', 'Green'], ['teal', 'Teal'], ['cyan', 'Cyan'], ['blue', 'Blue'], ['violet', 'Violet'], ['white', 'White']], applyAccent],
     ['ea_c_anime', 'Anime (and its Schedule)', true, SHOWN, applyCats],
     ['ea_c_movies', 'Movies', true, SHOWN, applyCats],
@@ -1986,7 +1989,7 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
   ];
   function setLabel(row) { var cur = store.get(row[0], row[2]), o = row[3].filter(function (x) { return String(x[0]) === String(cur); })[0]; return o ? o[1] : String(cur); }
   function paintSettingsApp() {
-    var cbx = $('setCustomize'); if (cbx) { cbx.innerHTML = ''; CUSTOMSET.forEach(function (row, i) { if (ED_LITE && (row[0] === 'ea_c_anime' || row[0] === 'ea_ads')) return; var b = el('button', 'setr focusable', '<span>' + esc(row[1]) + '</span><b>' + esc(setLabel(row)) + '</b>'); b.__set = 'c' + i; cbx.appendChild(b); }); }
+    var cbx = $('setCustomize'); if (cbx) { cbx.innerHTML = ''; CUSTOMSET.forEach(function (row, i) { if (ED_LITE && (row[0] === 'ea_c_anime' || row[0] === 'ea_ads')) return; if (row[0].indexOf('ea_xpb_') === 0 && !XPB) return; var b = el('button', 'setr focusable', '<span>' + esc(row[1]) + '</span><b>' + esc(setLabel(row)) + '</b>'); b.__set = 'c' + i; cbx.appendChild(b); }); }
     var box = $('setApp'); if (!box) return; box.innerHTML = '';
     var LHIDE = { ea_tlang: 1, ea_airbadge: 1, ea_alerts: 1, ea_audio: 1, ea_q: 1, ea_adwarn: 1, ea_noads: 1, ea_autoskip: 1 };
     APPSET.forEach(function (row, i) { if (ED_LITE && LHIDE[row[0]]) return; var b = el('button', 'setr focusable', '<span>' + esc(row[1]) + '</span><b>' + esc(setLabel(row)) + '</b>'); b.__set = i; box.appendChild(b); });
@@ -2004,6 +2007,9 @@ const VERCEL_API_URL = "https://aniultimatium.advaithavinash404.workers.dev";
     ea_tlang: 'Show anime titles in English or in Romaji (the Japanese name written in Latin letters).',
     ea_pz: 'How big the posters are in the rows. Smaller shows more titles at once.',
     ea_airbadge: 'A small badge on anime that shows the countdown to the next episode.',
+    ea_xpb_bar: 'Top bar of the Cinematic look: the five main tabs written out, or just their icons.',
+    ea_xpb_film: 'The small film-strip line under each row heading.',
+    ea_xpb_motion: 'Fades, slides and smooth scrolling. Turn off on a slow TV.',
     ea_xpb: 'Changes the whole app to XPlayBox: its logo, name, colours and a cleaner look. Off is the original AniUltimatium.',
     ea_ui: 'Classic is lightest for older TVs. Modern adds a side rail. Cinematic is the Apple TV style top bar and big banner.',
     ea_start: 'The page that opens when you start the app.',
