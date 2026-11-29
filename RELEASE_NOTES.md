@@ -1,6 +1,14 @@
-# XPlayBox mode — Stable v1.34 (Aniultimatium v1.33 base)
+# XPlayBox — Stable v1.35
 
-Files: **`Aniultimatium.wgt`** (Samsung Tizen), **`AniultimatiumLite.wgt`** (Samsung Lite) and **`Aniultimatium.apk`** (Android TV / Fire TV). File names, package ids and storage keys are unchanged. These apps now start in **XPlayBox mode**.
+Files: **`Aniultimatium.wgt`** (Samsung Tizen), **`AniultimatiumLite.wgt`** (Samsung Lite) and **`Aniultimatium.apk`** (Android TV / Fire TV). File names, package ids and storage keys are unchanged. The apps start in **XPlayBox mode**.
+
+## What is new in v1.35
+- **XPlayBox look, second pass:** taken from the logo: a thin red outline on the floating top bar and a larger logo, a red "XPLAYBOX · FEATURED" label and a bigger red Play button in the hero, a red bar and a faint film-strip line on every row heading, white-and-red focus ring on posters, red accents on the movie page (genre chips, cast).
+- **New settings** (Settings → Customize, only while XPlayBox mode is on): **XPlayBox top bar** (names written out / icons only), **film-strip accents** (on / off), **animations** (smooth / off, the lightest choice for a slow TV).
+- README rewritten for XPlayBox.
+- **Not verified:** nothing was tried on a real TV or phone. The new look was checked in a desktop browser on the Cinematic look only (with sample movie data); the Classic look keeps only the logo, name and colours. Redeploy the Worker for the website.
+
+## What was new in v1.34 (XPlayBox mode)
 
 ## What is new in v1.34
 - **XPlayBox mode:** Settings → Customize → **XPlayBox mode**. On: the XPlayBox logo, name and colours everywhere, and a cleaner look (Cinematic look where the device can show it). Off: AniUltimatium exactly as before. The Samsung and Android apps default to **On**; a choice saved in Settings wins. The website stays **Off** by default. Details: docs/XPLAYBOX.md.
